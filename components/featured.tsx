@@ -125,7 +125,7 @@ function ProjectRow({ project, flip, titleAside }: { project: FeaturedEntry; fli
       </div>
 
       <div className={flip ? "md:col-start-1" : ""}>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-4">
+        <div className="mb-6">
           <h3 className="text-2xl font-bold">
             {project.demoUrl ? (
               <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="hover:underline text-primary">
@@ -135,7 +135,7 @@ function ProjectRow({ project, flip, titleAside }: { project: FeaturedEntry; fli
               <span className="text-primary">{project.title}</span>
             )}
           </h3>
-          {titleAside}
+          {titleAside && <div className="mt-4">{titleAside}</div>}
         </div>
         <p className="text-muted-foreground mb-6">{project.description}</p>
         <div className="flex flex-wrap gap-2 mb-6">
@@ -193,7 +193,7 @@ function BumblebeeShowcase() {
     </div>
   )
   return (
-    <div className="rounded-2xl border bg-card p-6 md:p-8">
+    <div className="rounded-2xl border border-yellow-400/50 bg-yellow-50 dark:bg-yellow-950/30 dark:border-yellow-700/50 p-6 md:p-8">
       <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-6">NUS Team Bumblebee</p>
       <ProjectRow key={active} project={bumblebeeTabs[active].entry} flip={false} titleAside={tabs} />
     </div>
