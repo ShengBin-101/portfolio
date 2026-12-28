@@ -55,7 +55,7 @@ export default function AboutMe() {
             </li>
           </ul>
           <p className="mb-8 font-medium text-primary">
-            Open to internships from February to August 2027. Reach me at{" "}
+            Open to Research Assistant roles in computer vision labs from February 2027. Reach me at{" "}
             <a href="mailto:shengbin.chan@gmail.com" className="underline">
               shengbin.chan@gmail.com
             </a>

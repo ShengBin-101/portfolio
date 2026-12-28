@@ -58,6 +58,40 @@ export default function Projects() {
       icon: <BookOpen className="h-10 w-10 text-primary" />,
     },
     {
+      title: "Transparent Object Grasping (FYP) 🦾",
+      description:
+        "My Final Year Project (bachelor's thesis) at the NUS Advanced Robotics Centre: a grasping software stack that finds and picks transparent and opaque objects with a Franka Research 3 arm, from depth perception to grasp execution.",
+      longDescription: `
+        <p>Depth cameras struggle with transparent objects such as glass and clear plastic, because infrared passes through them. My thesis built an end-to-end grasping system that handles transparent and opaque objects, supervised by Prof Marcelo Ang at the NUS Advanced Robotics Centre.</p>
+        <p>The software stack:</p>
+        <ul>
+          <li>Containerised ROS 2 pipeline running perception and grasping on an NVIDIA Jetson AGX Orin</li>
+          <li>Depth completion and a prompt-free transparency segmenter built on a frozen Depth Anything V2 encoder, running 3× faster than SAM 3</li>
+          <li>Grasp detection with Scale-Balanced Grasp, with each candidate checked against joint limits and collisions by a joint-space planner</li>
+          <li>Pick execution under impedance control on a Franka Research 3, using a wrist-mounted RealSense L515</li>
+        </ul>
+        <p>My contributions:</p>
+        <ul>
+          <li>A prompt-free transparency segmenter on the frozen Depth Anything V2 encoder of ReMake, a released depth-completion model, which halved deployed depth error (28.9 to 14.4 mm)</li>
+          <li>Two training augmentations so ReMake tolerates a missing mask (46.4 to 18.8 mm) or missing sensor depth (25.9 to 16.2 mm)</li>
+        </ul>
+      `,
+      images: [],
+      category: "Completed",
+      completedDate: "November 2026",
+      tags: [
+        "ROS 2",
+        "Franka Research 3",
+        "RealSense L515",
+        "NVIDIA Jetson AGX Orin",
+        "Depth Completion",
+        "Grasp Detection",
+        "Impedance Control",
+        "Robot Perception",
+      ],
+      icon: <Robot className="h-10 w-10 text-primary" />,
+    },
+    {
       title: "Maritime RobotX Challenge 2026 🚢",
       description:
         "As Team Lead, I led NUS Team Bumblebee to 1st place in the Autonomy Challenge at RobotX 2026 in Singapore. I planned and ran the team's campaign, coordinated testing and vehicle requirements across the software and hardware teams, and guided junior developers on localisation and perception for our autonomous surface vessel.",
