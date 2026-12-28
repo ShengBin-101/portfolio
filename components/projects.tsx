@@ -76,9 +76,13 @@ export default function Projects() {
           <li>Two training augmentations so ReMake tolerates a missing mask (46.4 to 18.8 mm) or missing sensor depth (25.9 to 16.2 mm)</li>
         </ul>
       `,
-      images: [],
+      images: [
+        { src: "/project_images/fyp_grasp_teaser.jpg", alt: "The Franka Research 3 arm picks six objects off a table one by one, four of them transparent" },
+      ],
       category: "Completed",
       completedDate: "November 2026",
+      videoUrl: "https://shengbin-101.github.io/transparent-grasp-stack/",
+      codeUrl: "https://github.com/ShengBin-101/transparent-grasp-stack",
       tags: [
         "ROS 2",
         "Franka Research 3",
