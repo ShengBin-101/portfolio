@@ -77,7 +77,7 @@ export default function Projects() {
         </ul>
       `,
       images: [
-        { src: "/project_images/fyp_grasp_teaser.jpg", alt: "The Franka Research 3 arm picks six objects off a table one by one, four of them transparent" },
+        { src: "/project_images/fyp_grasp_teaser.gif", alt: "The Franka Research 3 arm picks six objects off a table one by one, four of them transparent" },
       ],
       category: "Completed",
       completedDate: "November 2026",
@@ -613,7 +613,7 @@ export default function Projects() {
                   }}
                 >
                   <a href={project.videoUrl} target="_blank" rel="noopener noreferrer">
-                    Video
+                    Project Page
                     <ArrowUpRight className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
