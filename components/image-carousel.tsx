@@ -121,6 +121,7 @@ export default function ImageCarousel({ images, href, autoPlayMs = 5000 }: Image
                 sizes="(min-width: 768px) 50vw, 100vw"
                 loading="eager"
                 className="object-cover"
+                unoptimized={item.src.endsWith(".gif")}
               />
             )
             content = href ? (

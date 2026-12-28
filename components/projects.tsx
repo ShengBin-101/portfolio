@@ -78,6 +78,8 @@ export default function Projects() {
       `,
       images: [
         { src: "/project_images/fyp_grasp_teaser.gif", alt: "The Franka Research 3 arm picks six objects off a table one by one, four of them transparent" },
+        { src: "/project_images/fyp_point_clouds.jpg", alt: "3D point clouds of three transparent objects: the camera's read, then the repaired depth from the BASELINE and ADAPTED pipelines with each one's best grasp" },
+        { src: "/project_images/fyp_depth_before_after.jpg", alt: "Depth of the same scene before and after depth completion: the camera misses the bowl and fragments the glass and bottle; the repaired depth shows them as solid shapes" },
       ],
       category: "Completed",
       completedDate: "November 2026",
@@ -112,6 +114,7 @@ export default function Projects() {
       `,
       images: [
         { src: "/project_images/rx26_win.jpg", alt: "NUS Team Bumblebee celebrating as RobotX 2026 Autonomy Challenge champions" },
+        { src: "/project_images/rx26_auv.jpg", alt: "Team Bumblebee's autonomous vehicle on the water at RobotX 2026" },
         { src: "/project_images/rx26_vessel_task.jpg", alt: "Team Bumblebee's autonomous vessel decoding the light sequence" },
         { src: "/project_images/rx26_drone_drop.jpg", alt: "Team Bumblebee's drone dropping a green tin onto the target" },
       ],
