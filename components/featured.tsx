@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import React, { useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import ImageCarousel from "@/components/image-carousel"
@@ -117,7 +117,7 @@ const sondra: FeaturedEntry = {
   showCodeButton: true,
 }
 
-function ProjectRow({ project, flip }: { project: FeaturedEntry; flip: boolean }) {
+function ProjectRow({ project, flip, titleAside }: { project: FeaturedEntry; flip: boolean; titleAside?: React.ReactNode }) {
   return (
     <div className={`grid md:grid-cols-2 gap-8 items-center ${flip ? "md:grid-flow-dense" : ""}`}>
       <div className={flip ? "md:col-start-2" : ""}>
@@ -125,15 +125,18 @@ function ProjectRow({ project, flip }: { project: FeaturedEntry; flip: boolean }
       </div>
 
       <div className={flip ? "md:col-start-1" : ""}>
-        <h3 className="text-2xl font-bold mb-4">
-          {project.demoUrl ? (
-            <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="hover:underline text-primary">
-              {project.title}
-            </a>
-          ) : (
-            <span className="text-primary">{project.title}</span>
-          )}
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-4">
+          <h3 className="text-2xl font-bold">
+            {project.demoUrl ? (
+              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="hover:underline text-primary">
+                {project.title}
+              </a>
+            ) : (
+              <span className="text-primary">{project.title}</span>
+            )}
+          </h3>
+          {titleAside}
+        </div>
         <p className="text-muted-foreground mb-6">{project.description}</p>
         <div className="flex flex-wrap gap-2 mb-6">
           {project.tags.map((tag, tagIndex) => (
@@ -172,24 +175,27 @@ function ProjectRow({ project, flip }: { project: FeaturedEntry; flip: boolean }
 
 function BumblebeeShowcase() {
   const [active, setActive] = useState(0)
+  const tabs = (
+    <div role="tablist" aria-label="Team Bumblebee competitions" className="flex flex-wrap gap-2">
+      {bumblebeeTabs.map((tab, i) => (
+        <button
+          key={tab.label}
+          role="tab"
+          aria-selected={active === i}
+          onClick={() => setActive(i)}
+          className={`px-3 py-1 rounded-full text-sm font-medium border transition-colors ${
+            active === i ? "bg-primary text-primary-foreground border-primary" : "hover:bg-primary/10"
+          }`}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+  )
   return (
-    <div>
-      <div role="tablist" aria-label="Team Bumblebee competitions" className="flex flex-wrap gap-2 mb-8">
-        {bumblebeeTabs.map((tab, i) => (
-          <button
-            key={tab.label}
-            role="tab"
-            aria-selected={active === i}
-            onClick={() => setActive(i)}
-            className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
-              active === i ? "bg-primary text-primary-foreground border-primary" : "hover:bg-primary/10"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-      <ProjectRow key={active} project={bumblebeeTabs[active].entry} flip={false} />
+    <div className="rounded-2xl border bg-card p-6 md:p-8">
+      <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-6">NUS Team Bumblebee</p>
+      <ProjectRow key={active} project={bumblebeeTabs[active].entry} flip={false} titleAside={tabs} />
     </div>
   )
 }
